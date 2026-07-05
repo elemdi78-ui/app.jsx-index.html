@@ -1,0 +1,292 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'JetBrains Mono',monospace}
+.wrap{background:#07080a;min-height:100vh;padding:16px;color:#bcc4d8;font-family:'JetBrains Mono',monospace}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.logo{font-size:11px;color:#00d4ff;letter-spacing:.2em}
+.title{font-size:22px;font-weight:700;color:#eef0f6;font-family:'Space Grotesk',sans-serif}
+.sub{font-size:11px;color:#4a5270;margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.card{background:#111420;border:1px solid #181c28;border-radius:8px;padding:12px}
+.label{font-size:9px;color:#4a5270;letter-spacing:.12em;margin-bottom:4px}
+.val{font-size:20px;font-weight:700;font-family:'JetBrains Mono',monospace}
+select,input{background:#0d0f14;border:1px solid #181c28;border-radius:6px;color:#eef0f6;font-family:'JetBrains Mono',monospace;font-size:12px;padding:8px 10px;width:100%;outline:none}
+select:focus,input:focus{border-color:#00d4ff}
+.section{font-size:9px;color:#00d4ff;letter-spacing:.16em;margin-bottom:8px}
+.row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #181c28}
+.row:last-child{border-bottom:none}
+.check{width:14px;height:14px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-shrink:0}
+.chk-pass{background:#00e87a22;color:#00e87a;border:1px solid #00e87a44}
+.chk-fail{background:#ff3d5a22;color:#ff3d5a;border:1px solid #ff3d5a44}
+.chk-warn{background:#f5c51822;color:#f5c518;border:1px solid #f5c51844}
+.verdict{border-radius:10px;padding:18px;margin-bottom:10px;text-align:center}
+.v-go{background:#00e87a12;border:2px solid #00e87a44}
+.v-wait{background:#f5c51812;border:2px solid #f5c51844}
+.v-no{background:#ff3d5a12;border:2px solid #ff3d5a44}
+.v-title{font-size:22px;font-weight:700;letter-spacing:.06em;font-family:'Space Grotesk',sans-serif}
+.v-sub{font-size:11px;margin-top:4px}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:9px;font-weight:700;letter-spacing:.08em}
+.stat-row{display:flex;gap:8px;margin-bottom:10px}
+.stat{flex:1;background:#0d0f14;border:1px solid #181c28;border-radius:6px;padding:8px 10px}
+.stat-l{font-size:8px;color:#4a5270;letter-spacing:.1em}
+.stat-v{font-size:15px;font-weight:700;margin-top:2px}
+.rr-bar{height:10px;background:#ff3d5a;border-radius:5px;overflow:hidden;margin:6px 0}
+.rr-fill{height:100%;background:#00e87a;border-radius:5px;transition:width .4s}
+.btn{width:100%;padding:12px;border-radius:8px;border:none;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.1em;cursor:pointer;background:#00d4ff;color:#07080a;margin-top:10px}
+.btn:hover{background:#00b8d9}
+.zone-visual{background:#0d0f14;border:1px solid #181c28;border-radius:8px;padding:12px;margin-bottom:10px;position:relative;overflow:hidden}
+.price-line{position:absolute;left:0;right:0;height:2px;background:#00d4ff}
+.zone-box{position:absolute;left:10px;right:10px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;letter-spacing:.08em}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
+
+<div class="wrap">
+<div class="header">
+  <div>
+    <div class="logo">ENTRY ANALYZER v2.0</div>
+    <div class="title">Supply & Demand Entry</div>
+    <div class="sub">Institutional-grade zone validation</div>
+  </div>
+  <div style="text-align:right">
+    <div style="font-size:9px;color:#4a5270">POWERED BY</div>
+    <div style="font-size:13px;color:#00d4ff;font-weight:700">S&D PROTOCOL</div>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:10px">
+  <div class="section">INSTRUMENT & TIMEFRAME</div>
+  <div class="grid2">
+    <div>
+      <div class="label">INSTRUMENT</div>
+      <select id="inst" onchange="analyze()">
+        <option>MNQ — Micro Nasdaq</option>
+        <option>NQ — Nasdaq 100</option>
+        <option>MES — Micro S&P 500</option>
+        <option>ES — E-mini S&P</option>
+        <option>MYM — Micro Dow</option>
+        <option>YM — E-mini Dow</option>
+        <option>M2K — Micro Russell</option>
+        <option>RTY — Russell 2000</option>
+        <option>GC — Gold</option>
+        <option>MGC — Micro Gold</option>
+        <option>CL — Crude Oil</option>
+        <option>MCL — Micro Crude</option>
+      </select>
+    </div>
+    <div>
+      <div class="label">ZONE TYPE</div>
+      <select id="ztype" onchange="analyze()">
+        <option>Demand Zone — Long</option>
+        <option>Supply Zone — Short</option>
+      </select>
+    </div>
+  </div>
+  <div class="grid3" style="margin-top:10px">
+    <div>
+      <div class="label">ZONE TOP</div>
+      <input type="number" id="ztop" placeholder="e.g. 21050" oninput="analyze()"/>
+    </div>
+    <div>
+      <div class="label">ZONE BOTTOM</div>
+      <input type="number" id="zbot" placeholder="e.g. 20980" oninput="analyze()"/>
+    </div>
+    <div>
+      <div class="label">CURRENT PRICE</div>
+      <input type="number" id="cprice" placeholder="e.g. 21100" oninput="analyze()"/>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:10px">
+  <div class="section">ZONE QUALITY CHECKLIST</div>
+  <div>
+    <div class="label" style="margin-bottom:6px">HTF CONFLUENCE</div>
+    <div class="grid2" style="margin-bottom:8px">
+      <select id="htf" onchange="analyze()">
+        <option value="3">Daily + Weekly alignment</option>
+        <option value="2">Daily alignment only</option>
+        <option value="1">4H alignment only</option>
+        <option value="0">No HTF confluence</option>
+      </select>
+      <select id="fresh" onchange="analyze()">
+        <option value="2">Fresh — never tested</option>
+        <option value="1">Tested once</option>
+        <option value="0">Tested 2+ times</option>
+      </select>
+    </div>
+    <div class="grid2">
+      <select id="move" onchange="analyze()">
+        <option value="2">Strong impulsive move away</option>
+        <option value="1">Moderate move away</option>
+        <option value="0">Weak / choppy move</option>
+      </select>
+      <select id="approach" onchange="analyze()">
+        <option value="2">Clean approach to zone</option>
+        <option value="1">Slight consolidation near zone</option>
+        <option value="0">Extended consolidation</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:10px">
+  <div class="section">RISK MANAGEMENT</div>
+  <div class="grid3">
+    <div>
+      <div class="label">ACCOUNT SIZE ($)</div>
+      <input type="number" id="acct" value="5000" oninput="analyze()"/>
+    </div>
+    <div>
+      <div class="label">RISK % PER TRADE</div>
+      <input type="number" id="riskpct" value="1" step="0.5" oninput="analyze()"/>
+    </div>
+    <div>
+      <div class="label">TARGET R:R</div>
+      <select id="rr" onchange="analyze()">
+        <option value="2">2:1</option>
+        <option value="3" selected>3:1</option>
+        <option value="4">4:1</option>
+        <option value="5">5:1</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div id="verdict-box"></div>
+<div id="stats-box"></div>
+<div id="checks-box"></div>
+<div id="zone-viz"></div>
+
+</div>
+
+<script>
+const TICK={
+  'MNQ — Micro Nasdaq':{tick:0.25,val:0.50,name:'MNQ'},
+  'NQ — Nasdaq 100':{tick:0.25,val:5.00,name:'NQ'},
+  'MES — Micro S&P 500':{tick:0.25,val:1.25,name:'MES'},
+  'ES — E-mini S&P':{tick:0.25,val:12.50,name:'ES'},
+  'MYM — Micro Dow':{tick:1,val:0.50,name:'MYM'},
+  'YM — E-mini Dow':{tick:1,val:5.00,name:'YM'},
+  'M2K — Micro Russell':{tick:0.10,val:5.00,name:'M2K'},
+  'RTY — Russell 2000':{tick:0.10,val:50.00,name:'RTY'},
+  'GC — Gold':{tick:0.10,val:10.00,name:'GC'},
+  'MGC — Micro Gold':{tick:0.10,val:1.00,name:'MGC'},
+  'CL — Crude Oil':{tick:0.01,val:10.00,name:'CL'},
+  'MCL — Micro Crude':{tick:0.01,val:1.00,name:'MCL'},
+};
+
+function analyze(){
+  const inst=document.getElementById('inst').value;
+  const ztype=document.getElementById('ztype').value;
+  const ztop=parseFloat(document.getElementById('ztop').value)||0;
+  const zbot=parseFloat(document.getElementById('zbot').value)||0;
+  const cp=parseFloat(document.getElementById('cprice').value)||0;
+  const acct=parseFloat(document.getElementById('acct').value)||5000;
+  const riskpct=parseFloat(document.getElementById('riskpct').value)||1;
+  const rrTarget=parseFloat(document.getElementById('rr').value)||3;
+  const htf=parseInt(document.getElementById('htf').value);
+  const fresh=parseInt(document.getElementById('fresh').value);
+  const move=parseInt(document.getElementById('move').value);
+  const approach=parseInt(document.getElementById('approach').value);
+  const isLong=ztype.includes('Demand');
+  const t=TICK[inst];
+
+  const score=htf+fresh+move+approach;
+  const maxScore=9;
+  const pct=Math.round(score/maxScore*100);
+
+  let verdict,vClass,vColor;
+  if(pct>=75){verdict='TAKE THE TRADE';vClass='v-go';vColor='#00e87a';}
+  else if(pct>=50){verdict='WAIT FOR CONFIRMATION';vClass='v-wait';vColor='#f5c518';}
+  else{verdict='SKIP THIS SETUP';vClass='v-no';vColor='#ff3d5a';}
+
+  const zoneSize=Math.abs(ztop-zbot);
+  const distToZone=isLong?Math.abs(cp-ztop):Math.abs(cp-zbot);
+  const riskDollars=acct*(riskpct/100);
+  const stopTicks=zoneSize/t.tick;
+  const stopDollars=stopTicks*t.val;
+  const contracts=stopDollars>0?Math.max(1,Math.floor(riskDollars/stopDollars)):0;
+  const targetPts=zoneSize*rrTarget;
+  const targetDollars=targetPts/t.tick*t.val*contracts;
+  const rrActual=stopDollars>0?(targetDollars/(stopDollars*contracts)).toFixed(1):0;
+
+  document.getElementById('verdict-box').innerHTML=`
+    <div class="verdict ${vClass}" style="margin-bottom:10px">
+      <div style="font-size:11px;color:#4a5270;letter-spacing:.16em;margin-bottom:6px">ENTRY DECISION</div>
+      <div class="v-title" style="color:${vColor}">${verdict}</div>
+      <div class="v-sub" style="color:${vColor}88">Zone quality score: ${pct}% (${score}/${maxScore})</div>
+      <div style="background:#181c28;border-radius:6px;height:8px;margin-top:10px;overflow:hidden">
+        <div style="height:100%;width:${pct}%;background:${vColor};border-radius:6px;transition:width .4s"></div>
+      </div>
+    </div>`;
+
+  document.getElementById('stats-box').innerHTML=`
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-l">CONTRACTS</div>
+        <div class="stat-v" style="color:#00d4ff">${contracts}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-l">RISK ($)</div>
+        <div class="stat-v" style="color:#ff3d5a">$${riskDollars.toFixed(0)}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-l">TARGET ($)</div>
+        <div class="stat-v" style="color:#00e87a">$${targetDollars.toFixed(0)}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-l">R:R RATIO</div>
+        <div class="stat-v" style="color:${rrActual>=rrTarget?'#00e87a':'#ff3d5a'}">${rrActual}:1</div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:10px">
+      <div class="section">TRADE LEVELS — ${t.name}</div>
+      <div class="row">
+        <span style="font-size:11px;color:#4a5270">Entry zone</span>
+        <span style="font-size:12px;color:#eef0f6;font-weight:700">${zbot||'—'} — ${ztop||'—'}</span>
+      </div>
+      <div class="row">
+        <span style="font-size:11px;color:#4a5270">Stop loss</span>
+        <span style="font-size:12px;color:#ff3d5a;font-weight:700">${isLong?(zbot?(zbot-zoneSize*0.5).toFixed(2):'—'):(ztop?(ztop+zoneSize*0.5).toFixed(2):'—')}</span>
+      </div>
+      <div class="row">
+        <span style="font-size:11px;color:#4a5270">Take profit</span>
+        <span style="font-size:12px;color:#00e87a;font-weight:700">${isLong?(ztop?(ztop+targetPts).toFixed(2):'—'):(zbot?(zbot-targetPts).toFixed(2):'—')}</span>
+      </div>
+      <div class="row">
+        <span style="font-size:11px;color:#4a5270">Tick value</span>
+        <span style="font-size:12px;color:#eef0f6">$${t.val} / tick</span>
+      </div>
+      <div class="row">
+        <span style="font-size:11px;color:#4a5270">Zone size</span>
+        <span style="font-size:12px;color:#eef0f6">${zoneSize?zoneSize.toFixed(2):'—'} pts (${zoneSize?(zoneSize/t.tick).toFixed(0):'—'} ticks)</span>
+      </div>
+    </div>`;
+
+  const checks=[
+    {label:'HTF confluence',val:htf,max:3,pass:htf>=2},
+    {label:'Zone freshness',val:fresh,max:2,pass:fresh>=2},
+    {label:'Impulsive move away',val:move,max:2,pass:move>=1},
+    {label:'Clean approach',val:approach,max:2,pass:approach>=1},
+    {label:'R:R acceptable',val:rrActual,max:null,pass:rrActual>=rrTarget},
+    {label:'Zone size reasonable',val:null,max:null,pass:zoneSize>0&&zoneSize<500},
+  ];
+
+  document.getElementById('checks-box').innerHTML=`
+    <div class="card" style="margin-bottom:10px">
+      <div class="section">VALIDATION CHECKLIST</div>
+      ${checks.map(c=>`
+        <div class="row">
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="check ${c.pass?'chk-pass':'chk-fail'}">${c.pass?'✓':'✗'}</div>
+            <span style="font-size:11px;color:#bcc4d8">${c.label}</span>
+          </div>
+          <span class="pill" style="background:${c.pass?'#00e87a22':'#ff3d5a22'};color:${c.pass?'#00e87a':'#ff3d5a'}">${c.pass?'PASS':'FAIL'}</span>
+        </div>`).join('')}
+    </div>`;
+}
+
+analyze();
+</script>
